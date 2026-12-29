@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom enterprise slim scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth standard transitions */
+.smooth-transition {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enterprise Card Styling: Crisp white background, neutral border, minimal shadow */
+.healthcare-card {
+  @apply bg-white border border-slate-200/90 rounded-xl shadow-sm transition-all duration-150;
+}
+.healthcare-card-hover {
+  @apply hover:border-slate-300 hover:shadow;
+}
+
+/* Enterprise Table Header & Cell styling */
+.table-header {
+  @apply px-4 py-3 text-left text-[11px] font-bold text-slate-500 uppercase tracking-wider bg-slate-50/90 border-b border-slate-200 select-none;
+}
+.table-cell {
+  @apply px-4 py-3 text-xs text-slate-700 whitespace-nowrap border-b border-slate-100;
+}
+
+/* Code & monospace fonts */
+pre code, code {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+/* Focus rings for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+/* Print-optimized styling for PDF export & physical reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  header, nav, aside, footer, .print-hide, .no-print {
+    display: none !important;
+  }
+
+  .healthcare-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  @page {
+    margin: 1.2cm;
+    size: letter portrait;
+  }
+}

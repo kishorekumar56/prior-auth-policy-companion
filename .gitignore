@@ -1,0 +1,26 @@
+# Ignore data directories containing large raw datasets
+Filtered_Data/
+
+# Ignore virtual environments and standard dev files
+.venv/
+venv/
+.env
+*.env
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.log
+
+# Node dependencies and build artifacts
+node_modules/
+dist/
+.vite/
+
+synthea_sample_data_csv_latest/
+synthea_sample_data_csv_latest.zip
+
+*.pem
+
+# Nested leftover repo clone
+Prior-Authorizer/

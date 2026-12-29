@@ -1,0 +1,2 @@
+Write-Host "Starting Prior Authorization Intelligence dev server on port 3000..." -ForegroundColor Cyan
+npm run dev
